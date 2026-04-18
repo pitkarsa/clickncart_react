@@ -2,7 +2,9 @@ import React, { useEffect, useState } from 'react'
 import Product from './Product';
 
 export default function Home() {
-
+  // const BASE_URL = process.env.REACT_APP_API_URL;
+  // console.log(BASE_URL);
+  
   const [allProducts, setAllProducts] = useState(null);
   const [allCategories, setAllCategories] = useState(null);
   const [selectedCategory, setSelectedCategory] = useState(null);
@@ -11,7 +13,7 @@ export default function Home() {
   const [direction, setDirection] = useState("asc");
 
   useEffect(()=>{
-    fetch('http://localhost:8080/api/categories')
+    fetch(`${process.env.REACT_APP_API_URL}/api/categories`)
     .then(resp => resp.json())
     .then(data=> setAllCategories(data));
  },[]);
@@ -35,11 +37,10 @@ export default function Home() {
       params.append("direction",direction);
     }
    
-    fetch(`http://localhost:8080/api/search-products?${params.toString()}`)
+    fetch(`${process.env.REACT_APP_API_URL}/api/search-products?${params.toString()}`)
     .then(resp => resp.json())
     .then(data => setAllProducts(data))
   }
-
   
   return (
     <>      

@@ -8,7 +8,7 @@ export default function MyOrders() {
     const userId = localStorage.getItem("userId");
 
     useEffect(()=>{
-        fetch(`http://localhost:8080/api/users/${userId}/myorders`)
+        fetch(`${process.env.REACT_APP_API_URL}/api/users/${userId}/myorders`)
         .then(resp => resp.json())
         .then(data => {
             console.log(data);

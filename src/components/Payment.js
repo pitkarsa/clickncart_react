@@ -8,7 +8,7 @@ export default function Payment() {
     const navigate = useNavigate();
   
       useEffect(() => {
-          fetch(`http://localhost:8080/api/users/${userId}/cartList`)
+          fetch(`${process.env.REACT_APP_API_URL}/api/users/${userId}/cartList`)
               .then(resp => resp.json())
               .then(data => {
                   // console.log(data._embedded.carts);
@@ -40,7 +40,7 @@ export default function Payment() {
         }
 
         // 1. Create order
-        const res = await fetch("http://localhost:8080/api/create-order", {
+        const res = await fetch(`${process.env.REACT_APP_API_URL}/api/create-order`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
@@ -67,7 +67,7 @@ export default function Payment() {
 
       handler: async function (response) {
         // 3. Verify payment using backend
-        fetch("http://localhost:8080/api/verify", {
+        fetch(`${process.env.REACT_APP_API_URL}/api/verify`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",

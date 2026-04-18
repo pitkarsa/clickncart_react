@@ -9,7 +9,7 @@ export default function Navbar() {
 
     function doLogout() {
         localStorage.clear();
-        window.location.href = "http://localhost:3000";
+        window.location.href = "/";
     }
 
     return (

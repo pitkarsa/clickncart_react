@@ -13,7 +13,7 @@ export default function UpdateProduct() {
   
 
   useEffect(() => {
-    fetch(`http://localhost:8080/api/products/${params.id}`)
+    fetch(`${process.env.REACT_APP_API_URL}/api/products/${params.id}`)
       .then(resp => resp.json())
       .then(data => {
         // console.log(data);
@@ -29,7 +29,7 @@ export default function UpdateProduct() {
 
 
   function updateProductInDb(formData){
-      fetch(`http://localhost:8080/api/products/${params.id}`,{
+      fetch(`${process.env.REACT_APP_API_URL}/api/products/${params.id}`,{
         headers: {
                   "Content-Type":"application/json",
                   "Authorization":`Bearer ${token}`

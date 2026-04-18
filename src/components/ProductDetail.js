@@ -12,7 +12,7 @@ export default function ProductDetail() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    fetch(`http://localhost:8080/api/products/${params.id}`)
+    fetch(`${process.env.REACT_APP_API_URL}/api/products/${params.id}`)
       .then(resp => resp.json())
       .then(data => {
         // console.log(data);
@@ -23,7 +23,7 @@ export default function ProductDetail() {
   function deleteProduct(){
     const c = window.confirm("Do you really want to delete product '"+productDetails.name+"' ?");
     if(c){
-      fetch(`http://localhost:8080/api/products/${params.id}`,
+      fetch(`${process.env.REACT_APP_API_URL}/api/products/${params.id}`,
         {
           headers: {"Authorization":`Bearer ${token}`},
           method:"DELETE"
@@ -43,10 +43,10 @@ export default function ProductDetail() {
     if(roles && roles.includes("USER")){
       // add to cart
       const requestBody = {
-        "user":  `http://localhost:8080/api/users/${userId}`,
-        "product": `http://localhost:8080/api/products/${params.id}`
+        "user":  `${process.env.REACT_APP_API_URL}/api/users/${userId}`,
+        "product": `${process.env.REACT_APP_API_URL}/api/products/${params.id}`
       }
-     fetch('http://localhost:8080/api/carts',{
+     fetch(`${process.env.REACT_APP_API_URL}/api/carts`,{
         headers:{
               "Content-Type":"application/json",
               "Authorization":`Bearer ${token}`

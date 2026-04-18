@@ -2,6 +2,7 @@ import React from 'react';
 import {useForm} from 'react-hook-form';
 import {useNavigate } from 'react-router-dom';
 
+
 export default function AddProduct() {
 
     const {register, handleSubmit} = useForm();
@@ -11,7 +12,7 @@ export default function AddProduct() {
         console.log(formData);    
         const token = localStorage.getItem("jwtToken")  ;  
 
-        fetch('http://localhost:8080/api/products',{
+        fetch(`${process.env.REACT_APP_API_URL}/api/products`,{
             headers: {
                 "Content-Type":"application/json",
                 "Authorization":`Bearer ${token}`

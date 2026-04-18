@@ -8,7 +8,7 @@ export default function OrderDetails() {
   const navigate = useNavigate();
 
   useEffect(()=>{
-      fetch(`http://localhost:8080/api/orderDetails/${ordId}`)
+      fetch(`${process.env.REACT_APP_API_URL}/api/orderDetails/${ordId}`)
       .then(resp => resp.json())
       .then(data=>{
         setDetails(data);

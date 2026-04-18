@@ -11,7 +11,7 @@ export default function Login() {
   function doLogin(formData){
     console.log(formData);
     // send api request
-    fetch("http://localhost:8080/api/login",{
+    fetch(`${process.env.REACT_APP_API_URL}/api/login`,{
       headers:{"Content-Type":"application/json"},
       method:"POST",
       body:JSON.stringify(formData)
@@ -41,7 +41,7 @@ export default function Login() {
         localStorage.setItem("username",username);
         localStorage.setItem("roles",roles);
         // navigate("/");
-        window.location.href="http://localhost:3000";
+        window.location.href="/";
       }     
     })
   }

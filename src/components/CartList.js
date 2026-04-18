@@ -8,7 +8,7 @@ export default function CartList() {
     const token = localStorage.getItem("jwtToken");
 
     useEffect(() => {
-        fetch(`http://localhost:8080/api/users/${userId}/cartList`)
+        fetch(`${process.env.REACT_APP_API_URL}/api/users/${userId}/cartList`)
             .then(resp => resp.json())
             .then(data => {
                 // console.log(data._embedded.carts);
@@ -30,7 +30,7 @@ export default function CartList() {
     },[cartList])
 
     function deleteCart(id){
-        fetch(`http://localhost:8080/api/carts/${id}`,{
+        fetch(`${process.env.REACT_APP_API_URL}/api/carts/${id}`,{
             headers:{"Authorization":`Bearer ${token}`},
             method:"DELETE"
         })
@@ -50,11 +50,11 @@ export default function CartList() {
         
         const updatedCart = {
             // "id":cart.id,
-            "user":`http://localhost:8080/api/users/${userId}`,
-            "product":`http://localhost:8080/api/products/${cart.product.id}`,
+            "user":`${process.env.REACT_APP_API_URL}/api/users/${userId}`,
+            "product":`${process.env.REACT_APP_API_URL}/api/products/${cart.product.id}`,
             "quantity":q
         }
-        fetch(`http://localhost:8080/api/carts/${cart.id}`,{
+        fetch(`${process.env.REACT_APP_API_URL}/api/carts/${cart.id}`,{
             headers:{
                 "Content-Type":"application/json",
                 "Authorization":`Bearer ${token}`

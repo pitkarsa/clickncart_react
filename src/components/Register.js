@@ -39,7 +39,7 @@ export default function Register() {
     else {
       setFormError(null);
       // send the api request
-      fetch("http://localhost:8080/api/register",{
+      fetch(`${process.env.REACT_APP_API_URL}/api/register`,{
         headers:{"Content-Type":"application/json"},
         method:"POST",
         body: JSON.stringify(formData)
